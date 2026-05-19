@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Industrial Transports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="topbar">
+    <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    <div class="center" id="headerTitle"></div>
+    <div class="right">2026-2027</div>
+</div>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+
+        <input type="text" class="search" placeholder="Search...">
+
+        <!-- MASTER -->
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu('masterMenu')">
+                Master <span class="arrow">▶</span>
+            </div>
+            <div class="submenu" id="masterMenu">
+                <div onclick="loadPage('pages/account.html')">Account</div>
+                <div onclick="loadPage('pages/accountgroup.html')">Account Group</div>
+                <div onclick="loadPage('pages/vehicle.html')">Vehicle</div>
+                <div onclick="loadPage('pages/location.html')">Location</div>
+                <div onclick="loadPage('pages/openingbalance.html')">Opening Balance</div>
+            </div>
+        </div>
+
+        <!-- TRANSACTION -->
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu('transMenu')">
+                Transaction <span class="arrow">▶</span>
+            </div>
+            <div class="submenu" id="transMenu">
+                <div>Bilty</div>
+                <div>Vehicle Memo</div>
+                <div>Payment</div>
+                <div>Receipt</div>
+                <div>Invoice</div>
+                <div>JV</div>
+            </div>
+        </div>
+
+        <!-- REPORT -->
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu('reportMenu')">
+                Report <span class="arrow">▶</span>
+            </div>
+            <div class="submenu" id="reportMenu">
+                <div onclick="loadPage('pages/document.html')">Document</div>
+                <div onclick="loadPage('pages/register.html')">Registers</div>
+            </div>
+        </div>
+
+        <!-- SYSTEM -->
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu('systemMenu')">
+                System Maint. <span class="arrow">▶</span>
+            </div>
+            <div class="submenu" id="systemMenu">
+                <div onclick="loadPage('pages/master.html')">Master</div>
+            </div>
+        </div>
+
+        <!-- BACKUP -->
+        <div class="menu">
+            <div class="menu-title" onclick="toggleMenu('backupMenu')">
+                Backup <span class="arrow">▶</span>
+            </div>
+            <div class="submenu" id="backupMenu">
+                <div onclick="loadPage('pages/backup.html')">Back Up</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <iframe id="contentFrame"></iframe>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

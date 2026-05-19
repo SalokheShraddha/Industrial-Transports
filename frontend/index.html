@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-title">
+    INDUSTRIAL TRANSPORTS
+</div>
+
+<div class="box">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <!-- Academic Year -->
+        <select id="academicYear" required>
+            <option value="">Select Year</option>
+        </select>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- Forgot Password -->
+    <div class="auth-links">
+        <a href="forgot-password.html">Forgot Password?</a>
+    </div>
+
+
+    <p id="error" class="error"></p>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

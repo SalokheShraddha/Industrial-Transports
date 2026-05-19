@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Opening Balance</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<h2 class="page-title">Opening Balance Feeding</h2>
+
+<input id="acc" placeholder="Account Name">
+<input id="bal" placeholder="Opening Balance">
+
+<br><br>
+<button class="btn-primary" onclick="save()">Save</button>
+
+<script>
+function save() {
+    let data = JSON.parse(localStorage.getItem("openingBalance")) || [];
+    data.push({ acc: acc.value, bal: bal.value });
+    localStorage.setItem("openingBalance", JSON.stringify(data));
+    alert("Saved");
+}
+</script>
+
+</body>
+</html>

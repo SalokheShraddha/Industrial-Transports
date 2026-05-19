@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<h2 class="page-title">Account</h2>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <label>Start Date</label>
+    <input type="date">
+    <label>End Date</label>
+    <input type="date">
+    <button class="btn-primary">Show</button>
+</div>
+
+<!-- Action Bar -->
+<div class="action-bar">
+    <button class="btn-add" onclick="openForm()">Add</button>
+    <input type="text" class="search-box" placeholder="TYPE SEARCH TEXT HERE..." onkeyup="searchAccount(this.value)">
+</div>
+
+<div class="entries" id="entries"></div>
+
+<!-- Table -->
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Account Code</th>
+            <th>Account Name</th>
+            <th>City Name</th>
+        </tr>
+    </thead>
+    <tbody id="accountTable"></tbody>
+</table>
+
+<!-- Add/Edit Modal -->
+<div id="formBox" class="box" style="display:none;">
+    <h3>Add Account</h3>
+    <input type="hidden" id="editIndex">
+
+    <input type="text" id="accCode" placeholder="Account Code">
+    <input type="text" id="accName" placeholder="Account Name">
+    <input type="text" id="cityName" placeholder="City Name">
+
+    <button onclick="saveAccount()">Save</button>
+    <button onclick="closeForm()">Cancel</button>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

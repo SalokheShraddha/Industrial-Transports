@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<h2 class="page-title">Vehicle</h2>
+
+<div class="action-bar">
+    <button class="btn-add" onclick="openForm()">Add</button>
+    <input placeholder="TYPE SEARCH TEXT HERE" onkeyup="searchTable(this.value)">
+</div>
+
+<table>
+<thead>
+<tr>
+    <th>Action</th>
+    <th>Vehicle No</th>
+    <th>Vehicle Name</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+    <input id="vno" placeholder="Vehicle No">
+    <input id="vname" placeholder="Vehicle Name">
+    <button onclick="saveVehicle()">Save</button>
+    <button onclick="closeForm()">Cancel</button>
+</div>
+</div>
+
+<script src="../script.js"></script>
+<script>
+STORAGE_KEY = "vehicles";
+
+function saveVehicle() {
+    let data = getData();
+    let obj = {
+        no: vno.value,
+        name: vname.value
+    };
+
+    if (editIndex >= 0) data[editIndex] = obj;
+    else data.push(obj);
+
+    saveToStorage(data);
+    closeForm();
+    loadTable();
+}
+
+function loadTable() {
+    tableBody.innerHTML = "";
+    getData().forEach((v, i) => {
+        tableBody.innerHTML += `
+        <tr>
+            <td>
+                <button class="btn-edit" onclick="edit(${i})">Edit</button>
+                <button class="btn-delete" onclick="deleteRow(${i})">Delete</button>
+            </td>
+            <td>${v.no}</td>
+            <td>${v.name}</td>
+        </tr>`;
+    });
+}
+
+function edit(i) {
+    vno.value = getData()[i].no;
+    vname.value = getData()[i].name;
+    editIndex = i;
+    openForm();
+}
+
+loadTable();
+</script>
+
+</body>
+</html>

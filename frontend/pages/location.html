@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Location</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<h2 class="page-title">Location</h2>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+    <label>Start Date</label>
+    <input type="date">
+    <label>End Date</label>
+    <input type="date">
+    <button class="btn-primary">Show</button>
+</div>
+
+<!-- Action Bar -->
+<div class="action-bar">
+    <button class="btn-add" onclick="openForm()">Add</button>
+    <input type="text" class="search-box" placeholder="TYPE SEARCH TEXT HERE..." onkeyup="searchAccount(this.value)">
+</div>
+
+<div class="entries" id="entries"></div>
+
+
+
+<script src="../script.js"></script>
+</body>
+</html>
